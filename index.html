@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sorpresa de cumpleaños</title>
+<meta name="claude:search" content="Página sorpresa de cumpleaños con pantalla de acceso sobre un collage de fotos y cuenta regresiva; dentro, una carta en un sobre, una línea de tiempo horizontal y editable con fotos tipo polaroid, cartas de razones que se voltean, un quiz y un pastel cuyas velas se soplan. Rosa, vino y dorado, estilo álbum de recortes. Parecida a una tarjeta de cumpleaños digital.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ffe1e7;--ink:#4b0c22;--soft:#87374f;--paper:#fff8f9;--wine:#6e0f30;--line:#f2b3c2;--acc:#c2224a;--gold:#f4b400}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#2a0a16;--ink:#ffe1e7;--soft:#e9a9bb;--paper:#3b1223;--wine:#170510;--line:#5c2238;--acc:#ff8fa8}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#2a0a16;--ink:#ffe1e7;--soft:#e9a9bb;--paper:#3b1223;--wine:#170510;--line:#5c2238;--acc:#ff8fa8}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+body.locked{overflow:hidden}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,6.4vw,52px);font-style:italic}
+h2{font-size:clamp(32px,5vw,46px);font-style:italic}
+img{max-width:100%;display:block}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.band{padding-block:clamp(48px,7vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1140px;margin-inline:auto}
+.lead{color:var(--soft);max-width:58ch;margin:.7em 0 0;font-size:18px}
+.dark{background:var(--wine);color:#ffe1e7}
+.dark .lead{color:#f2b8c6}
+.btn{min-height:48px;padding:12px 28px;border-radius:999px;border:0;background:var(--gold);color:#3a0818;font-weight:700;font-size:17px;box-shadow:0 8px 18px -8px rgba(0,0,0,.4)}
+.btn.sm{min-height:44px;padding:8px 20px;font-size:16px}
+.ghost{min-height:44px;padding:10px 22px;border-radius:999px;border:2px solid currentColor;background:transparent;color:inherit;font-weight:700}
+
+/* Login con cuenta regresiva */
+.login{position:fixed;inset:0;z-index:50;overflow:auto;display:grid;place-items:center;padding:36px 16px 28px;background:#2a0a16 url(img/collage.jpg) center/cover no-repeat;transition:opacity .6s}
+.login::before{content:"";position:fixed;inset:0;background:linear-gradient(180deg,rgba(42,10,22,.2),rgba(42,10,22,.55))}
+.login.bye{opacity:0}
+.lcard{position:relative;width:min(420px,100%);background-color:#fffdf8;background-image:linear-gradient(#f4e4e8 1px,transparent 1px),linear-gradient(90deg,#f4e4e8 1px,transparent 1px);background-size:22px 22px;color:#4b0c22;border-radius:6px;padding:40px clamp(20px,6vw,34px) 24px;box-shadow:0 30px 60px -18px rgba(0,0,0,.65);transform:rotate(-1deg);text-align:center}
+.tape{position:absolute;top:-15px;width:108px;height:30px;background:repeating-linear-gradient(45deg,rgba(255,157,178,.88) 0 8px,rgba(255,200,212,.88) 8px 16px);box-shadow:0 2px 4px rgba(0,0,0,.12)}
+.tape.l{left:-16px;transform:rotate(-14deg)}
+.tape.r{right:-16px;transform:rotate(12deg)}
+.stamp{display:inline-block;margin:0 0 14px;padding:3px 18px;background:#fff;border:1px solid #ecdde1;transform:rotate(-2deg);font:700 24px/1.2 Caveat,cursive;color:#6e0f30;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.lcard h1{font-size:clamp(34px,8vw,44px);color:#4b0c22}
+.lcard .sub{margin:10px 0 22px;color:#87374f}
+.fld{display:grid;gap:6px;text-align:left;margin-bottom:14px}
+.fld label{font-weight:700;font-size:15px}
+.fld input{width:100%;min-height:48px;padding:10px 14px;border-radius:12px;border:2px solid #f2b3c2;background:#fff;color:#4b0c22;font:16px/1.3 Nunito,system-ui,sans-serif}
+.fld input:focus-visible{outline:3px solid var(--gold);outline-offset:1px;border-color:#e8506f}
+.pw{position:relative}
+.pw input{padding-right:70px}
+.pw button{position:absolute;right:4px;top:50%;transform:translateY(-50%);min-height:44px;padding:0 12px;border:0;background:none;color:#c2224a;font-weight:700;font-size:15px}
+.lcard .btn{width:100%;margin-top:4px}
+.lgerr{min-height:1.4em;margin:12px 0 0;color:#c2224a;font-weight:700;font-size:15px}
+.cdw{margin-top:20px;padding-top:16px;border-top:2px dashed #f2b3c2}
+.cdw p{margin:0 0 10px;font:700 25px/1.2 Caveat,cursive;color:#9c1c45}
+.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.cd div{background:#fff;border:1px solid #f2d4dc;border-radius:12px;padding:10px 2px 8px}
+.cd b{display:block;font:600 clamp(26px,7vw,34px)/1 Fraunces,Georgia,serif;color:#c2224a;font-variant-numeric:tabular-nums}
+.cd span{font-size:13px;color:#87374f}
+.setup{margin-top:12px}
+.lcard .ghost{color:#6e0f30;margin-top:12px}
+.lcard .lnk{color:#c2224a}
+.adm{display:flex;flex-wrap:wrap;gap:0 14px;align-items:center;justify-content:center;padding:2px 16px;background:var(--wine);color:#ffe1e7;font-size:15px;text-align:center}
+.adm .lnk{color:#ffd166}
+.tag{display:none}
+@media(max-width:520px){.login{place-items:start center;padding-top:max(130px,18vh)}.lcard{padding:44px 18px 16px}.tag{display:block;position:absolute;left:50%;top:-98px;width:200px;height:auto;transform:translateX(-50%) rotate(-4deg);filter:drop-shadow(0 8px 12px rgba(0,0,0,.4));z-index:2}.stamp{display:none}.lcard h1{font-size:32px}.lcard .sub{margin:6px 0 14px}.fld{margin-bottom:10px}.cdw{margin-top:12px;padding-top:12px}.lgerr{margin-top:8px}}
+
+/* Navegación */
+nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;padding:6px max(5vw,16px);background:var(--bg);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .logo{flex:none;display:grid;place-items:center;width:44px;height:44px;color:var(--acc)}
+nav .logo svg{width:24px}
+nav .scroll{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav .scroll a{flex:none;color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;padding:10px 12px;border-radius:999px}
+nav .scroll a:hover{background:var(--paper)}
+
+/* Portada y sobre */
+.hero{position:relative;overflow:hidden;background:radial-gradient(circle at 88% 18%,var(--line) 0 16%,transparent 16.2%),radial-gradient(circle at 6% 92%,var(--line) 0 12%,transparent 12.2%),var(--bg)}
+.hin{display:grid;gap:12px 40px;align-items:center;min-height:min(78vh,700px);min-height:min(78svh,700px)}
+@media(min-width:820px){.hin{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}}
+.kick{font:700 26px/1 Caveat,cursive;color:var(--acc);margin:0 0 12px}
+.draft{display:inline-block;margin:20px 0 0;font-size:14px;padding:5px 14px;border-radius:999px;background:var(--paper);color:var(--soft);border:1px dashed var(--line)}
+.envbox{display:grid;justify-items:center;gap:16px;padding-top:clamp(110px,15vw,140px)}
+.env{position:relative;width:min(440px,88vw);aspect-ratio:3/2;border:0;padding:0;background:none;perspective:900px}
+.env>span{position:absolute;display:block}
+.eback{inset:0;background:#b8304f;border-radius:10px;box-shadow:0 26px 40px -18px rgba(75,12,34,.6)}
+.eletter{left:6%;right:6%;top:7%;bottom:6%;z-index:1;background:#fffdf8 repeating-linear-gradient(transparent 0 23px,#f6cfd8 23px 24px);border-radius:6px;padding:9% 10% 0;text-align:left;font:700 clamp(22px,5vw,30px)/1.1 Caveat,cursive;color:#9c1c45;transition:transform .8s .45s cubic-bezier(.2,.8,.2,1)}
+.efront{inset:0;z-index:2;border-radius:10px;background:linear-gradient(160deg,#ef6888,#d9456a);clip-path:polygon(0 0,50% 54%,100% 0,100% 100%,0 100%)}
+.efront::before{content:"";position:absolute;inset:0;background:#cc3a5e;clip-path:polygon(0 0,50% 54%,0 100%)}
+.eflap{left:0;right:0;top:0;height:58%;z-index:3;background:linear-gradient(180deg,#f58aa3,#e8506f);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .6s,z-index 0s .3s}
+.seal{left:50%;top:58%;z-index:4;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffd95e,#f4b400 55%,#c48a00);color:#7a1235;display:grid!important;place-items:center;box-shadow:0 6px 12px -4px rgba(0,0,0,.4);transition:opacity .3s,transform .3s}
+.seal svg{width:30px}
+.env.open .eflap{transform:rotateX(180deg);z-index:0}
+.env.open .seal{opacity:0;transform:scale(.5)}
+.env.open .eletter{transform:translateY(-48%)}
+.env:not(.open){animation:nudge 3s ease-in-out infinite}
+@keyframes nudge{0%,80%,100%{transform:none}85%{transform:rotate(-2deg)}90%{transform:rotate(2deg)}95%{transform:rotate(-1deg)}}
+.hint{font:700 24px/1.2 Caveat,cursive;color:var(--acc);margin:0;text-align:center}
+
+/* Carta */
+#dlg{border:0;padding:0;background:transparent;width:100%;max-width:min(640px,calc(100vw - 32px));max-height:calc(100vh - 48px)}
+#dlg::backdrop{background:rgba(43,8,20,.7)}
+.paper{position:relative;background:#fffdf8 repeating-linear-gradient(transparent 0 37px,#f6cfd8 37px 38px);color:#4b0c22;border-radius:10px;padding:clamp(40px,7vw,60px) clamp(22px,6vw,56px) 38px;font:500 clamp(22px,4vw,27px)/38px Caveat,cursive}
+.paper p{margin:0 0 38px}
+.paper .firma{text-align:right;font-weight:700;margin:0}
+#dlg[open] .paper{animation:pop .45s cubic-bezier(.2,.9,.3,1.2)}
+.x{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:0;background:#ffe1e7;color:#6e0f30;font:700 26px/1 Nunito,sans-serif}
+@keyframes pop{from{transform:translateY(24px) scale(.96);opacity:0}}
+
+/* Historia */
+.tlw{margin-top:40px}
+.tl{--cw:min(76vw,340px);list-style:none;margin:0;padding:6px 0 22px;position:relative;display:flex;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:14px}
+.tl::-webkit-scrollbar{display:none}
+.tl::before,.tl::after{content:"";flex:0 0 calc(50% - var(--cw) / 2)}
+.tl.vacia::before,.tl.vacia::after{display:none}
+.tl li{flex:0 0 var(--cw);scroll-snap-align:center;position:relative;padding:0 14px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.tl li::before{content:"";position:absolute;top:46px;left:0;right:0;height:3px;background:var(--line)}
+.tl li:first-child::before{left:50%}
+.tl li:last-child::before{right:50%}
+.tl li:only-child::before,.tl li.empty::before{display:none}
+.when{font:700 26px/30px Caveat,cursive;color:var(--acc);white-space:nowrap}
+.pt{position:relative;z-index:1;width:23px;height:23px;border-radius:50%;background:var(--acc);border:5px solid var(--bg);margin:6px 0 20px;transition:transform .3s,background .3s}
+.tl li.on .pt{transform:scale(1.3);background:var(--gold)}
+.tl li .pol,.tl li .tx{transition:opacity .35s,transform .35s;opacity:.5}
+.tl li .pol{transform:rotate(var(--r)) scale(.92)}
+.tl li.on .pol{transform:rotate(var(--r));opacity:1}
+.tl li.on .tx{opacity:1}
+.tl li.empty{flex:1 1 100%}
+.tl li.empty .tx{opacity:1}
+.tl:focus-visible{outline-offset:4px}
+.tlnav{display:flex;align-items:center;justify-content:center;gap:10px}
+.tlb{width:48px;height:48px;flex:none;border-radius:50%;border:2px solid var(--line);background:var(--paper);color:var(--acc);display:grid;place-items:center;padding:0;transition:background .2s,opacity .2s}
+.tlb svg{width:22px;height:22px}
+.tlb:disabled{opacity:.35}
+.tlb:not(:disabled):hover{background:var(--line)}
+.tldots{display:flex;flex-wrap:wrap;justify-content:center;max-width:min(58vw,440px)}
+.tldots button{width:26px;height:34px;border:0;background:none;display:grid;place-items:center;padding:0}
+.tldots button::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--line);transition:background .2s,transform .2s}
+.tldots button[aria-current=true]::after{background:var(--acc);transform:scale(1.35)}
+.tlc{text-align:center;color:var(--soft);font-size:15px;margin:8px 0 0}
+.tlsrc{margin-top:12px!important;font-size:14px;font-style:italic}
+@media(prefers-reduced-motion:reduce){.tl li .pol,.tl li .tx,.pt{transition:none}}
+.pol{margin:0;background:#fff;padding:10px 10px 0;border-radius:4px;box-shadow:0 18px 30px -16px rgba(75,12,34,.5);transform:rotate(var(--r));width:100%;max-width:460px}
+.pol img,.ph0{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:2px}
+.ph0{display:grid;place-items:center;align-content:center;gap:6px;background:linear-gradient(135deg,#ffb3c4,#e8506f);color:#fff;font-weight:700;font-size:15px}
+.ph0 svg{width:52px}
+.pol figcaption{font:700 22px/1 Caveat,cursive;color:#6e0f30;text-align:center;padding:12px 4px 14px}
+.tx h3{font-size:clamp(24px,3.4vw,32px);margin:6px 0 10px}
+.tx h3{margin-top:18px}
+.tx p{margin:0;color:var(--soft)}
+.ghost.sm{min-height:44px;padding:6px 18px;font-size:15px}
+.edit{margin-top:14px}
+
+/* Editor de la historia */
+.edbar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:24px;padding:12px 16px;border-radius:14px;border:2px dashed var(--line)}
+.ednote{color:var(--soft);font-size:14px}
+#edDlg{border:0;padding:0;border-radius:18px;background:var(--paper);color:var(--ink);width:100%;max-width:min(560px,calc(100vw - 32px));max-height:calc(100vh - 32px);overflow:auto;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+#edDlg::backdrop{background:rgba(43,8,20,.7)}
+.edf{display:grid;gap:14px;padding:clamp(20px,5vw,28px)}
+.edf h3{font-size:28px;font-style:italic}
+.edf label{display:grid;gap:6px;font-weight:700;font-size:15px}
+.edf input:not([type=checkbox]):not([type=file]),.edf textarea{width:100%;min-height:44px;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:16px/1.4 Nunito,system-ui,sans-serif}
+.edf textarea{resize:vertical}
+.edf input:focus-visible,.edf textarea:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+.edf .chk{display:flex;align-items:center;gap:10px;font-weight:600;min-height:44px}
+.chk input{width:20px;height:20px;accent-color:var(--acc)}
+.fot{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:center}
+.fprev{aspect-ratio:4/3;border-radius:8px;overflow:hidden;background:linear-gradient(135deg,#ffb3c4,#e8506f);display:grid;place-items:center;color:#fff}
+.fprev svg{width:36px}
+.fprev img{width:100%;height:100%;object-fit:cover}
+.fbtns{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.filebtn{display:inline-flex!important;align-items:center;cursor:pointer}
+.filebtn:focus-within{outline:3px solid var(--gold);outline-offset:3px}
+.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.fst,.err{margin:6px 0 0;font-size:15px;color:var(--soft);min-height:1.2em}
+.err{color:var(--acc);font-weight:700;margin:0}
+.lnk{background:none;border:0;padding:0 4px;min-height:44px;color:var(--acc);font-weight:700;text-decoration:underline}
+.edbtns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.edbtns .sp{flex:1}
+.btn:disabled{opacity:.6;cursor:wait}
+
+/* Razones */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:36px}
+.card{border:0;padding:0;background:none;aspect-ratio:3/4;perspective:800px;color:inherit;border-radius:16px}
+.in{position:relative;display:block;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.card.on .in{transform:rotateY(180deg)}
+.f,.b{position:absolute;inset:0;border-radius:16px;-webkit-backface-visibility:hidden;backface-visibility:hidden;display:grid;place-items:center;align-content:center;padding:14px;text-align:center}
+.f{background:linear-gradient(160deg,#e8506f,#c2224a);color:#fff;box-shadow:inset 0 0 0 6px rgba(255,255,255,.14)}
+.f b{font:600 italic clamp(48px,9vw,60px)/1 Fraunces,Georgia,serif}
+.f small{font-size:14px;font-weight:700;opacity:.9}
+.b{background:#fffdf8;color:#6e0f30;transform:rotateY(180deg);font:700 clamp(21px,2.6vw,24px)/1.2 Caveat,cursive}
+.rprog{margin:24px 0 0;font:700 26px/1.2 Caveat,cursive;color:var(--gold)}
+
+/* Juego */
+.qwrap{max-width:780px;text-align:center}
+.qwrap .lead{margin-inline:auto}
+.quiz{text-align:left;margin-top:30px;background:var(--paper);border-radius:20px;padding:clamp(20px,4vw,32px);box-shadow:0 20px 40px -24px rgba(75,12,34,.45)}
+.qn{margin:0 0 8px;color:var(--soft);font-weight:700;font-size:15px}
+.quiz h3{font-size:clamp(24px,3.6vw,30px);margin-bottom:20px}
+.quiz p{margin:0 0 16px}
+.opts{display:grid;gap:10px}
+@media(min-width:560px){.opts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.opt{min-height:52px;padding:12px 16px;border-radius:14px;border:2px solid var(--line);background:transparent;color:var(--ink);text-align:left;font-weight:700;transition:background .2s,border-color .2s}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt:disabled{cursor:default}
+.opt.ok{background:var(--gold);border-color:var(--gold);color:#3a0818}
+.opt.no{opacity:.45;text-decoration:line-through;animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.msg{min-height:1.6em;margin:18px 0 0!important;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.dots{display:flex;gap:6px;margin:0 0 18px}
+.dots span{flex:1;height:6px;border-radius:3px;background:var(--line);transition:background .3s}
+.dots .done{background:var(--acc)}
+.dots .now{background:var(--gold)}
+
+/* Pastel */
+.cake-band{text-align:center;background:radial-gradient(circle,rgba(255,255,255,.4) 1px,transparent 1.6px) 0 0/56px 56px,radial-gradient(circle,rgba(255,225,231,.22) 1px,transparent 1.6px) 28px 28px/56px 56px,var(--wine)}
+.cake-band .lead{margin-inline:auto}
+#cake{display:block;width:min(440px,94%);height:auto;margin:24px auto 12px;overflow:visible}
+.cdl{cursor:pointer;outline:none}
+.cdl:focus-visible .hit{stroke:var(--gold);stroke-width:2;stroke-dasharray:5 4}
+.fire{transition:opacity .3s}
+.out .fire{opacity:0}
+.fl{transform-box:fill-box;transform-origin:50% 100%;animation:fk .9s ease-in-out infinite alternate}
+@keyframes fk{to{transform:scale(.9,1.1) rotate(4deg)}}
+.pf{transform-box:fill-box;transform-origin:center;animation:puff 1.4s ease-out forwards}
+@keyframes puff{to{transform:translate(var(--dx),-46px) scale(3);opacity:0}}
+.cake-btns{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.wish{max-width:560px;margin:28px auto 0;animation:pop .5s}
+.snoopy{width:clamp(190px,52vw,260px);height:auto;margin:0 auto 10px;animation:hop .9s .2s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes hop{0%{transform:translateY(50px) scale(.5);opacity:0}60%{transform:translateY(-12px) scale(1.05);opacity:1}100%{transform:none}}
+.wish h3{font-size:clamp(34px,6vw,50px);font-style:italic;color:var(--gold)}
+.wish p{font-size:19px;margin:14px 0 22px}
+
+/* Pie */
+.foot{text-align:center}
+.sig{font:700 clamp(34px,6vw,48px)/1.1 Caveat,cursive;color:var(--acc);margin:0}
+.small{color:var(--soft);font-size:15px;margin:14px 0 0}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div id="login" class="login">
+  <div class="lcard">
+    <span class="tape l"></span><span class="tape r"></span>
+    <img class="tag" src="img/etiqueta.png" alt="january 20th" width="376" height="242">
+    <p class="stamp" id="stamp">20 · 01 · 27</p>
+    <div id="lgForm">
+      <h1>Te amo</h1>
+      <div class="fld"><label for="lg-user">Usuario</label><input id="lg-user" autocomplete="username" autocapitalize="none" spellcheck="false"></div>
+      <div class="fld"><label for="lg-pass">Contraseña</label><div class="pw"><input id="lg-pass" type="password" autocomplete="current-password"><button type="button" id="lg-ver" aria-pressed="false">Ver</button></div></div>
+      <button class="btn" id="lg-go" type="button">Entrar</button>
+      <p class="lgerr" id="lgerr" aria-live="polite"></p>
+    </div>
+    <div id="lgWait" hidden>
+      <h1 id="wtTitle">Hola</h1>
+      <p class="sub" id="wtSub">Todavía no es momento. Tu sorpresa se abre el día de tu cumpleaños a medianoche.</p>
+      <button class="btn" id="wtOpen" type="button" hidden>Abrir mi sorpresa</button>
+      <button class="ghost sm" id="wtOut" type="button">Salir</button>
+    </div>
+    <div class="cdw">
+      <p id="cdTxt">Tu sorpresa se abre en</p>
+      <div class="cd" aria-live="off">
+        <div><b id="cdd">0</b><span>días</span></div>
+        <div><b id="cdh">00</b><span>horas</span></div>
+        <div><b id="cdm">00</b><span>min</span></div>
+        <div><b id="cds">00</b><span>seg</span></div>
+      </div>
+    </div>
+    <div class="setup" id="setup" hidden><button class="lnk" id="setupBtn" type="button">Crear las contraseñas</button></div>
+    <div class="setup" id="prevw" hidden><button class="lnk" id="prevBtn" type="button">Ver la página sin contraseña (solo en tu compu)</button></div>
+  </div>
+</div>
+
+<nav>
+  <a class="logo" href="#carta" aria-label="Inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21.2s-8.3-5-10.2-10.1C.5 7.4 2.8 3.6 6.6 3.6c2.4 0 4.1 1.3 5.4 3.1 1.3-1.8 3-3.1 5.4-3.1 3.8 0 6.1 3.8 4.8 7.5C20.3 16.2 12 21.2 12 21.2z"/></svg></a>
+  <div class="scroll">
+    <a href="#carta">Carta</a>
+    <a href="#historia">Nuestra historia</a>
+    <a href="#razones">Razones</a>
+    <a href="#juego">Juego</a>
+    <a href="#pastel">Pastel</a>
+  </div>
+</nav>
+<div class="adm" id="adm" hidden>
+  <span>Estás como <b id="admName">Tadeo</b><span id="admRole">, con permisos para editar.</span></span>
+  <button class="lnk" id="admPw" type="button" hidden>Cambiar contraseñas</button>
+  <button class="lnk" id="admOut" type="button">Salir</button>
+</div>
+
+<header id="carta" class="band hero">
+  <div class="wrap hin">
+    <div>
+      <p class="kick" id="kick">Un día solo tuyo</p>
+      <h1>Feliz cumpleaños, <span class="nm">mi amor</span></h1>
+      <p class="lead">Te preparé algo que no se puede envolver. Empieza por el sobre y luego sigue bajando: hay sorpresas en cada parte.</p>
+      <p class="draft" id="draft">Borrador: textos y fotos de ejemplo</p>
+    </div>
+    <div class="envbox">
+      <button class="env" id="env" type="button" aria-label="Abrir el sobre">
+        <span class="eback"></span>
+        <span class="eletter">Para ti</span>
+        <span class="efront"></span>
+        <span class="eflap"></span>
+        <span class="seal"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21.2s-8.3-5-10.2-10.1C.5 7.4 2.8 3.6 6.6 3.6c2.4 0 4.1 1.3 5.4 3.1 1.3-1.8 3-3.1 5.4-3.1 3.8 0 6.1 3.8 4.8 7.5C20.3 16.2 12 21.2 12 21.2z"/></svg></span>
+      </button>
+      <p class="hint" id="hint">Toca el sobre</p>
+    </div>
+  </div>
+</header>
+
+<dialog id="dlg" aria-label="Carta">
+  <div class="paper">
+    <button class="x" id="xdlg" type="button" aria-label="Cerrar">×</button>
+    <div id="cartaTxt"></div>
+    <p class="firma" id="firma"></p>
+  </div>
+</dialog>
+
+<section id="historia" class="band">
+  <div class="wrap">
+    <h2>Nuestra historia</h2>
+    <p class="lead">Algunos de mis momentos favoritos contigo, en orden.</p>
+    <div class="edbar" id="edbar" hidden>
+      <button class="btn sm" id="addM" type="button">Agregar momento</button>
+      <span class="ednote" id="ednote">Solo quien puede editar la página ve estos botones.</span>
+    </div>
+    <div class="tlw">
+      <ol class="tl" id="tl" tabindex="0" aria-label="Línea de tiempo. Usa las flechas para pasar de un momento a otro."></ol>
+      <div class="tlnav" id="tlNav" hidden>
+        <button class="tlb" id="tlPrev" type="button" aria-label="Momento anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></svg></button>
+        <div class="tldots" id="tlDots"></div>
+        <button class="tlb" id="tlNext" type="button" aria-label="Momento siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <p class="tlc" id="tlCount"></p>
+    </div>
+  </div>
+</section>
+
+<dialog id="edDlg" aria-labelledby="edT">
+  <div class="edf">
+    <h3 id="edT">Nuevo momento</h3>
+    <label>Fecha<input type="date" id="ed-fecha"></label>
+    <label class="chk"><input type="checkbox" id="ed-mes"> No recuerdo el día: mostrar solo mes y año</label>
+    <label>Título<input id="ed-titulo" maxlength="80" placeholder="Nuestra primera cita"></label>
+    <label>Lo que pasó<textarea id="ed-texto" rows="3" maxlength="400" placeholder="Los nervios casi no me dejaban hablar…"></textarea></label>
+    <label>Pie de la foto<input id="ed-lugar" maxlength="60" placeholder="Café de la esquina"></label>
+    <div class="fot">
+      <div class="fprev" id="fprev"></div>
+      <div>
+        <div class="fbtns">
+          <label class="ghost sm filebtn">Elegir foto<input class="vh" type="file" id="ed-foto" accept="image/jpeg,image/png,image/webp,image/gif,image/heic,image/heif"></label>
+          <button class="lnk" id="ed-quitar" type="button">Quitar foto</button>
+        </div>
+        <p class="fst" id="fst" aria-live="polite"></p>
+      </div>
+    </div>
+    <p class="err" id="ederr" aria-live="polite"></p>
+    <div class="edbtns">
+      <button class="lnk" id="ed-del" type="button">Borrar este momento</button>
+      <span class="sp"></span>
+      <button class="ghost" id="ed-cancel" type="button">Cancelar</button>
+      <button class="btn" id="ed-save" type="button">Guardar</button>
+    </div>
+  </div>
+</dialog>
+
+<section id="razones" class="band dark">
+  <div class="wrap">
+    <h2><span id="nraz">12</span> razones por las que te quiero</h2>
+    <p class="lead">Toca cada carta para voltearla.</p>
+    <div class="cards" id="cards"></div>
+    <p class="rprog" id="rprog"></p>
+  </div>
+</section>
+
+<section id="juego" class="band">
+  <div class="wrap qwrap">
+    <h2>¿Cuánto sabes de nosotros?</h2>
+    <p class="lead">Unas preguntas sobre lo nuestro. A ver qué tanto te acuerdas.</p>
+    <div class="quiz" id="quiz"></div>
+  </div>
+</section>
+
+<section id="pastel" class="band dark cake-band">
+  <div class="wrap">
+    <h2>Pide un deseo</h2>
+    <p class="lead" id="cakeHint">Cierra los ojos, piensa en tu deseo y toca cada vela para soplarla.</p>
+    <svg id="cake" viewBox="0 0 400 350" role="img" aria-label="Pastel de cumpleaños con velas"></svg>
+    <div class="cake-btns" id="cakeBtns"><button class="ghost" id="blowAll" type="button">Soplar todas</button></div>
+    <div class="wish" id="wish" hidden>
+      <img class="snoopy" src="img/snoopy.png" alt="Snoopy con un pastel de cumpleaños" width="480" height="521">
+      <h3>¡Feliz cumpleaños!</h3>
+      <p id="wishTxt"></p>
+      <button class="ghost" id="relight" type="button">Encender las velas otra vez</button>
+    </div>
+  </div>
+</section>
+
+<footer class="band foot">
+  <p class="sig">Con todo mi amor,<br><span id="de"></span></p>
+  <p class="small" id="fdate"></p>
+  <p class="small"><button class="lnk" id="outBtn" type="button" hidden>Salir</button></p>
+</footer>
+
+<dialog id="pwDlg" aria-labelledby="pwT">
+  <div class="edf">
+    <h3 id="pwT">Contraseñas</h3>
+    <p class="ednote" id="pwNote"></p>
+    <div id="pwFields"></div>
+    <label class="chk"><input type="checkbox" id="pw-ver"> Mostrar lo que escribo</label>
+    <p class="err" id="pwerr" aria-live="polite"></p>
+    <div class="edbtns">
+      <span class="sp"></span>
+      <button class="ghost" id="pw-cancel" type="button">Cancelar</button>
+      <button class="btn" id="pw-save" type="button">Guardar</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+/* ============================================================
+   EDITA AQUÍ: todos los textos, fechas y fotos de la página.
+   Para una foto, pon su archivo en "foto", por ejemplo "fotos/1.jpg".
+   ============================================================ */
+window.CONFIG = {
+  nombre: "Rachel",
+  firma: "Tadeo",
+  fecha: "2027-01-20",       // año-mes-día del cumpleaños (se abre a las 00:00)
+  bloquear: true,            // true: Rachel no entra hasta esa fecha; Tadeo entra siempre
+  borrador: true,            // false cuando esté lista para enviarse
+  velas: 5,
+
+  // Usuarios del login. Las contraseñas NO van aquí: se crean desde la página.
+  usuarios: {
+    tadeo:  { nombre: "Tadeo",  rol: "admin" },   // puede editar
+    rachel: { nombre: "Rachel", rol: "ver" }      // solo ve e interactúa
+  },
+  claves: null,              // no lo cambies: lo llena Claude si hace falta
+
+  // SUPABASE: para la versión que subes a GitHub o abres en tu compu.
+  // Copia estos dos datos de Supabase > Project Settings > API.
+  // La llave "anon" o "publishable" está hecha para ir en la página.
+  // NUNCA pongas aquí la llave "service_role" o "secret".
+  // Si los dejas vacíos, la página no usa Supabase. El enlace de Claude
+  // nunca lo usa: ahí sigue funcionando con su propia base de datos.
+  supabase: {
+    url:   "https://ldwezvykdkopyuadokig.supabase.co",             // ejemplo: "https://abcdefgh.supabase.co"
+    llave: "sb_publishable_Q2QxTEFyu9EOptmS6yE3jA_wlvux-3C"              // la llave anon o publishable
+  },
+
+  carta: [
+    "Feliz cumpleaños, mi amor.",
+    "Hoy quería regalarte algo que no se pudiera envolver, así que te hice esta página. Cada rincón tiene un pedacito de lo que siento por ti.",
+    "Gracias por hacer que los días normales se sientan especiales, por reírte de mis chistes malos y por quedarte conmigo en los días buenos y en los no tan buenos.",
+    "Espero que este nuevo año de tu vida esté lleno de cosas bonitas. Yo voy a estar aquí para celebrarlas todas contigo.",
+    "Te quiero muchísimo."
+  ],
+
+  // LÍNEA DE TIEMPO
+  // Los momentos de esta lista se editan aquí, en VS Code. Los que agregues con
+  // "Agregar momento" en la página se guardan en Claude y se juntan con estos.
+  // Todos se ordenan solos por fecha, así que el orden de esta lista no importa.
+  // Para agregar uno, copia una línea completa, pégala abajo y cambia los datos:
+  //   fecha:   "AAAA-MM-DD"
+  //   soloMes: true si no recuerdas el día (se muestra solo el mes y el año)
+  //   lugar:   lo que se lee debajo de la foto
+  //   foto:    la foto dentro de esta carpeta, por ejemplo "img/historia/cita.jpg"
+  //            (déjala en "" si todavía no tienes foto)
+  // No olvides la coma al final de cada línea, menos en la última.
+  historia: [
+    { fecha: "2023-03-01", soloMes: true, titulo: "El día que nos conocimos", texto: "No sabía que esa plática iba a cambiarlo todo.", lugar: "Donde empezó todo", foto: "" },
+    { fecha: "2023-04-01", soloMes: true, titulo: "Nuestra primera cita", texto: "Los nervios casi no me dejaban hablar, y aun así no quería que se acabara.", lugar: "Café de la esquina", foto: "" },
+    { fecha: "2023-08-01", soloMes: true, titulo: "Nuestro primer viaje", texto: "Nos perdimos tres veces y fue el mejor viaje de mi vida.", lugar: "La playa", foto: "" },
+    { fecha: "2024-12-24", soloMes: false, titulo: "Nuestra primera Navidad", texto: "Tu suéter feo, mi regalo envuelto con demasiada cinta y la mejor noche del año.", lugar: "En casa", foto: "" },
+    { fecha: "2027-01-20", soloMes: false, titulo: "Tu cumpleaños", texto: "Y todo lo que todavía nos falta por vivir.", lugar: "Lo que sigue", foto: "" }
+  ],
+
+  razones: [
+    "Tu risa, que le cambia el color a cualquier día.",
+    "Cómo me miras cuando crees que no me doy cuenta.",
+    "Que siempre sabes qué decir cuando algo me preocupa.",
+    "Tus abrazos, que arreglan casi todo.",
+    "Lo apasionada que eres con lo que te gusta.",
+    "Que me haces querer ser mejor persona.",
+    "Tus mensajes de buenos días.",
+    "Lo bonita que te ves recién despierta.",
+    "Que eres mi persona favorita para no hacer nada.",
+    "Tu forma de cuidar a la gente que quieres.",
+    "Que bailas aunque no haya música.",
+    "Que contigo todo se siente como estar en casa."
+  ],
+
+  // p = pregunta, o = opciones, c = número de la opción correcta contando desde 0
+  // (la primera es 0, la segunda 1...), nota = lo que aparece al acertar (puedes dejarla vacía).
+  quiz: [
+    { p: "¿Dónde fue nuestra primera cita?", o: ["En el cine", "En un café", "En el parque", "En casa de un amigo"], c: 1, nota: "En el café de la esquina. Todavía me acuerdo de lo que pediste." },
+    { p: "¿Cuál es mi comida favorita?", o: ["Tacos", "Sushi", "Pizza", "Pasta"], c: 0, nota: "Y si son contigo, todavía mejor." },
+    { p: "¿En qué mes nos conocimos?", o: ["Enero", "Marzo", "Junio", "Octubre"], c: 1, nota: "Desde entonces es mi mes favorito." },
+    { p: "¿Qué es lo que más me gusta hacer contigo?", o: ["Viajar", "Ver series", "Cocinar juntos", "Todo, mientras sea contigo"], c: 3, nota: "Hasta ir al súper contigo es un buen plan." },
+    { p: "¿Cuántas veces al día pienso en ti?", o: ["Una", "Diez", "Cien", "Ya perdí la cuenta"], c: 3, nota: "Muchas más de las que te imaginas." }
+  ],
+
+  deseo: "Que este año te traiga todo lo que deseas, y que yo pueda estar ahí para verlo. Te quiero."
+};
+</script>
+
+<script>
+{
+const C = window.CONFIG;
+const $ = i => document.getElementById(i);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const [Y, M, D] = C.fecha.split('-').map(Number);
+const T = new Date(Y, M - 1, D);
+const dia = new Intl.DateTimeFormat('es', { day: 'numeric', month: 'long' }).format(T);
+const diaY = new Intl.DateTimeFormat('es', { day: 'numeric', month: 'long', year: 'numeric' }).format(T);
+const HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21.2s-8.3-5-10.2-10.1C.5 7.4 2.8 3.6 6.6 3.6c2.4 0 4.1 1.3 5.4 3.1 1.3-1.8 3-3.1 5.4-3.1 3.8 0 6.1 3.8 4.8 7.5C20.3 16.2 12 21.2 12 21.2z"/></svg>';
+const COLORS = ['#f4b400', '#e8506f', '#ffffff', '#ffb3c4', '#9c1c45'];
+const nC = Math.max(1, Math.min(C.velas || 5, 9));
+const S = { user: null, open: false, flip: [], q: 0, ok: [], blown: [] };
+
+function boom(big) {
+  const f = window.confetti;
+  if (!f || reduce) return;
+  try {
+    f({ particleCount: big ? 150 : 60, spread: big ? 100 : 70, origin: { y: .65 }, colors: COLORS, zIndex: 200 });
+    if (big) setTimeout(() => {
+      f({ particleCount: 70, angle: 60, spread: 60, origin: { x: 0, y: .75 }, colors: COLORS, zIndex: 200 });
+      f({ particleCount: 70, angle: 120, spread: 60, origin: { x: 1, y: .75 }, colors: COLORS, zIndex: 200 });
+    }, 250);
+  } catch (e) {}
+}
+
+/* ---------- Login y cuenta regresiva ---------- */
+/* El login da la bienvenida y separa las vistas. Quién puede editar de verdad
+   lo decide Claude: solo el dueño de la página puede guardar cambios. */
+let DB = null, AS = null, dbItems = null, dbFinal = false, slow = false, dbState = 'wait';
+let claves = null, clavesFinal = false, lgBusy = false, pwBusy = false;
+const KEY = 'cumple-sesion';
+/* Abierta desde tu compu (doble clic o Live Server de VS Code): no hay Claude para comprobar contraseñas. */
+const LOCAL = location.protocol === 'file:' || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+const pad = n => String(n).padStart(2, '0');
+const enc = new TextEncoder();
+const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+const unhex = h => new Uint8Array((String(h).match(/../g) || []).map(x => parseInt(x, 16)));
+async function derive(pw, salt) {
+  const k = await crypto.subtle.importKey('raw', enc.encode(pw), 'PBKDF2', false, ['deriveBits']);
+  return hex(await crypto.subtle.deriveBits({ name: 'PBKDF2', salt: unhex(salt), iterations: 150000, hash: 'SHA-256' }, k, 256));
+}
+async function makeClave(pw) {
+  const salt = hex(crypto.getRandomValues(new Uint8Array(16)));
+  return { salt, hash: await derive(pw, salt) };
+}
+const uid = t => String(t || '').trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+const me = () => (S.user && C.usuarios[S.user]) || null;
+const isAdmin = () => me()?.rol === 'admin';
+/* Supabase: solo fuera de Claude (el enlace de Claude no deja conectarse a otros sitios). */
+const SBC = C.supabase || {};
+const SB_LIB = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js';
+let SB = null, sbPerfil = null, sbFotos = {};
+const sbOn = () => !window.claude && !!(String(SBC.url || '').trim() && String(SBC.llave || '').trim());
+function llaveSecreta(k) {
+  k = String(k || '').trim();
+  if (/^sb_secret_/.test(k)) return true;
+  try { return JSON.parse(atob(k.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).role === 'service_role'; } catch (e) { return false; }
+}
+const plat = () => SB ? !!sbPerfil && isAdmin() : !!(AS && DB);
+const llaves = () => (claves && Object.keys(claves).length ? claves : (C.claves || null));
+const isPast = () => !C.bloquear || Date.now() >= T;
+function remember(u) { try { u ? localStorage.setItem(KEY, u) : localStorage.removeItem(KEY); } catch (e) {} }
+function recall() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+
+function countdown() {
+  const ms = T - Date.now();
+  if (ms <= 0) {
+    ['cdd', 'cdh', 'cdm', 'cds'].forEach(i => { $(i).textContent = '00'; });
+    $('cdTxt').textContent = '¡Hoy es el día!';
+    return true;
+  }
+  const s = Math.floor(ms / 1000);
+  $('cdd').textContent = Math.floor(s / 86400);
+  $('cdh').textContent = pad(Math.floor(s % 86400 / 3600));
+  $('cdm').textContent = pad(Math.floor(s % 3600 / 60));
+  $('cds').textContent = pad(s % 60);
+  return false;
+}
+let wasPast = Date.now() >= T, tick;
+function tickAll() {
+  const past = countdown();
+  if (past && !wasPast) {
+    wasPast = true;
+    if (me() && !$('login').hidden) {
+      $('wtSub').textContent = '¡Ya es tu día! Tu sorpresa te está esperando.';
+      $('wtOpen').hidden = false;
+      boom(true);
+    }
+  }
+}
+function formState() {
+  const b = $('lg-go'), e = $('lgerr');
+  if (lgBusy) return;
+  if (dbState.startsWith('sb')) {
+    b.disabled = dbState !== 'sb';
+    if (dbState === 'sb') {
+      if (e.dataset.k === 'st') { e.textContent = ''; e.dataset.k = ''; }
+      return;
+    }
+    e.dataset.k = 'st';
+    e.textContent = dbState === 'sbwait' ? 'Cargando…'
+      : dbState === 'sbfail' ? 'No se pudo conectar. Revisa tu internet y recarga la página.'
+      : 'La llave de Supabase del código es la secreta. Cámbiala por la llave anon o publishable.';
+    return;
+  }
+  if (llaves() || dbState === 'none' || dbState === 'null') {
+    b.disabled = false;
+    if (e.dataset.k === 'st') { e.textContent = ''; e.dataset.k = ''; }
+    return;
+  }
+  b.disabled = true;
+  e.dataset.k = 'st';
+  e.textContent = !clavesFinal ? (slow ? 'No se pudo conectar todavía. Revisa tu conexión.' : 'Cargando…')
+    : plat() ? 'Primero crea las contraseñas con el botón de abajo.'
+    : 'La página todavía no está lista. Vuelve pronto.';
+}
+function setupBtn() {
+  $('setup').hidden = !(plat() && clavesFinal && !me());
+  $('prevw').hidden = !(LOCAL && (dbState === 'none' || dbState === 'sbfail') && !me());
+  $('setupBtn').textContent = llaves() ? '¿Olvidaste una contraseña? Cámbiala aquí' : 'Crear las contraseñas';
+}
+function lock() {
+  const u = me(), inside = !!u && (u.rol === 'admin' || isPast());
+  $('login').hidden = inside;
+  document.body.classList.toggle('locked', !inside);
+  $('adm').hidden = !(inside && isAdmin());
+  $('admName').textContent = u ? u.nombre : '';
+  $('admPw').hidden = !(isAdmin() && plat() && !SB);
+  $('admRole').textContent = plat() ? ', con permisos para editar.'
+    : LOCAL && dbState === 'none' ? '. Vista previa en tu compu: guarda en VS Code y recarga para ver tus cambios.'
+    : '. Para editar, abre la página con tu cuenta de Claude.';
+  $('outBtn').hidden = !inside;
+  $('lgForm').hidden = !!u;
+  $('lgWait').hidden = !u;
+  if (u) {
+    $('wtTitle').textContent = `Hola, ${u.nombre}`;
+    $('wtSub').textContent = isPast() ? '¡Ya es tu día! Tu sorpresa te está esperando.' : `Todavía no es momento. Tu sorpresa se abre el ${dia} a medianoche.`;
+    $('wtOpen').hidden = !isPast();
+  }
+  setupBtn();
+  formState();
+}
+function enterPage() {
+  const u = me();
+  if (!u || !(u.rol === 'admin' || isPast())) { lock(); return; }
+  const g = $('login');
+  g.classList.add('bye');
+  if (isPast()) boom(true);
+  setTimeout(() => { g.classList.remove('bye'); lock(); timeline(); editor(); }, reduce ? 0 : 600);
+  if (SB) sbCargar();
+}
+async function doLogin() {
+  if (lgBusy) return;
+  const id = uid($('lg-user').value), pw = $('lg-pass').value, L = llaves(), e = $('lgerr');
+  e.dataset.k = '';
+  if (dbState.startsWith('sb')) {
+    if (!SB) { formState(); return; }
+    if (!id || !pw) { e.textContent = 'Escribe tu usuario y tu contraseña.'; return; }
+    lgBusy = true; $('lg-go').disabled = true;
+    e.textContent = 'Comprobando…';
+    let ok = false, net = false;
+    try {
+      const r1 = await SB.rpc('correo_para_entrar', { p_usuario: id });
+      if (r1.error) throw r1.error;
+      if (r1.data) {
+        const r2 = await SB.auth.signInWithPassword({ email: r1.data, password: pw });
+        if (!r2.error) ok = await sbPerfilCargar();
+        else if (r2.error.status !== 400) net = true;
+      }
+    } catch (err) { net = true; }
+    lgBusy = false; $('lg-go').disabled = false;
+    if (!ok) {
+      e.textContent = net ? 'No se pudo conectar. Revisa tu internet e intenta otra vez.' : 'Usuario o contraseña incorrectos.';
+      $('lg-pass').select();
+      return;
+    }
+    e.textContent = '';
+    $('lg-pass').value = '';
+    S.lu = '';
+    enterPage();
+    return;
+  }
+  if (!L) {
+    e.textContent = dbState === 'null' ? 'Para entrar, inicia sesión en Claude y vuelve a abrir el enlace.'
+      : LOCAL ? 'En tu compu no se pueden comprobar las contraseñas. Usa la vista previa de abajo.'
+      : 'No se pudo comprobar la contraseña.';
+    return;
+  }
+  if (!id || !pw) { e.textContent = 'Escribe tu usuario y tu contraseña.'; return; }
+  if (!window.crypto?.subtle) { e.textContent = 'Este navegador no puede comprobar la contraseña.'; return; }
+  lgBusy = true; $('lg-go').disabled = true;
+  e.textContent = 'Comprobando…';
+  let ok = false;
+  try { ok = !!(C.usuarios[id] && L[id] && typeof L[id].salt === 'string' && await derive(pw, L[id].salt) === L[id].hash); } catch (err) {}
+  lgBusy = false; $('lg-go').disabled = false;
+  if (!ok) { e.textContent = 'Usuario o contraseña incorrectos.'; $('lg-pass').select(); return; }
+  e.textContent = '';
+  $('lg-pass').value = '';
+  S.user = id; S.lu = ''; remember(id);
+  enterPage();
+}
+function logout() {
+  if (SB) { sbPerfil = null; dbItems = null; SB.auth.signOut().catch(() => {}); }
+  S.user = null; remember(null);
+  if (cur) closeEd();
+  lock(); timeline(); editor();
+  scrollTo(0, 0);
+}
+$('lg-go').addEventListener('click', doLogin);
+$('lg-user').addEventListener('input', e => { S.lu = e.target.value; });
+$('lg-user').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('lg-pass').focus(); } });
+$('lg-pass').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); doLogin(); } });
+$('lg-ver').addEventListener('click', () => {
+  const p = $('lg-pass'), show = p.type === 'password';
+  p.type = show ? 'text' : 'password';
+  $('lg-ver').textContent = show ? 'Ocultar' : 'Ver';
+  $('lg-ver').setAttribute('aria-pressed', show);
+});
+$('wtOpen').addEventListener('click', enterPage);
+$('prevBtn').addEventListener('click', () => {
+  const id = Object.keys(C.usuarios).find(k => C.usuarios[k].rol === 'admin');
+  if (!id || !(LOCAL && (dbState === 'none' || dbState === 'sbfail'))) return;
+  S.user = id; remember(id);
+  enterPage();
+});
+$('wtOut').addEventListener('click', logout);
+$('admOut').addEventListener('click', logout);
+$('outBtn').addEventListener('click', logout);
+
+/* Contraseñas: solo quien puede editar la página las crea o cambia */
+const pwd = $('pwDlg');
+function pwShow(on) { Object.keys(C.usuarios).forEach(k => { $('pw-' + k).type = on ? 'text' : 'password'; }); }
+function openPw() {
+  if (!plat()) return;
+  const first = !(claves && Object.keys(claves).length);
+  $('pwT').textContent = first ? 'Crea las contraseñas' : 'Cambiar contraseñas';
+  $('pwNote').textContent = first ? 'Cada quien entra con la suya. Usa al menos 4 caracteres.' : 'Deja vacío el campo de quien no quieras cambiar.';
+  Object.keys(C.usuarios).forEach(k => { $('pw-' + k).value = ''; });
+  $('pw-ver').checked = false; pwShow(false);
+  $('pwerr').textContent = '';
+  try { pwd.showModal(); } catch (e) { pwd.setAttribute('open', ''); }
+}
+function closePw() { try { pwd.close(); } catch (e) { pwd.removeAttribute('open'); } }
+$('setupBtn').addEventListener('click', openPw);
+$('admPw').addEventListener('click', openPw);
+$('pw-cancel').addEventListener('click', closePw);
+$('pw-ver').addEventListener('change', e => pwShow(e.target.checked));
+$('pw-save').addEventListener('click', async () => {
+  if (!DB || pwBusy) return;
+  const keys = Object.keys(C.usuarios), err = $('pwerr');
+  const first = !(claves && Object.keys(claves).length);
+  const vals = keys.map(k => $('pw-' + k).value);
+  if (first && vals.some(v => !v)) { err.textContent = 'Pon una contraseña para cada quien.'; return; }
+  if (vals.some(v => v && v.length < 4)) { err.textContent = 'Usa al menos 4 caracteres.'; return; }
+  const filled = vals.filter(Boolean);
+  if (new Set(filled).size !== filled.length) { err.textContent = 'Cada quien necesita una contraseña distinta.'; return; }
+  if (!filled.length) { closePw(); return; }
+  pwBusy = true; $('pw-save').disabled = true;
+  err.textContent = 'Guardando…';
+  try {
+    const next = { ...(claves || {}) };
+    for (let i = 0; i < keys.length; i++) if (vals[i]) next[keys[i]] = await makeClave(vals[i]);
+    await DB.doc('acceso/claves').set(next);
+    keys.forEach(k => { $('pw-' + k).value = ''; });
+    err.textContent = '';
+    closePw();
+  } catch (e) { err.textContent = errMsg(e); }
+  finally { pwBusy = false; $('pw-save').disabled = false; }
+});
+
+/* ---------- Sobre y carta ---------- */
+const dlg = $('dlg');
+function showLetter() { try { dlg.showModal(); } catch (e) { dlg.setAttribute('open', ''); } }
+function closeLetter() { try { dlg.close(); } catch (e) { dlg.removeAttribute('open'); } }
+$('env').addEventListener('click', () => {
+  if (S.open) { showLetter(); return; }
+  S.open = true;
+  $('env').classList.add('open');
+  $('hint').textContent = 'Toca el sobre para leer la carta otra vez';
+  boom(false);
+  setTimeout(showLetter, reduce ? 0 : 1300);
+});
+$('xdlg').addEventListener('click', closeLetter);
+dlg.addEventListener('click', e => { if (e.target === dlg) closeLetter(); });
+
+/* ---------- Historia ---------- */
+const canEdit = () => plat() && isAdmin();
+function fmtFecha(f, soloMes) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(f || ''));
+  if (!m) return String(f || '');
+  const d = new Date(+m[1], +m[2] - 1, +m[3]);
+  const s = new Intl.DateTimeFormat('es', soloMes ? { month: 'long', year: 'numeric' } : { day: 'numeric', month: 'long', year: 'numeric' }).format(d);
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
+function tlList() {
+  const k = h => [h.fecha, h.titulo, h.texto || '', h.lugar || '', h.src ? 1 : 0].join('|');
+  const file = (C.historia || []).map((h, i) => ({ ...h, src: h.foto || '', de: 'codigo', n: i }));
+  const fk = new Set(file.map(k));
+  const page = (dbItems || []).map(h => ({ ...h, src: fotoUrl(h.fotoId), de: 'pagina', n: h.creado || 0 }))
+    .filter(h => !fk.has(k(h)));
+  return [...file, ...page].sort((x, y) => String(x.fecha).localeCompare(String(y.fecha))
+    || (x.de === y.de ? x.n - y.n : x.de === 'codigo' ? -1 : 1));
+}
+let tlI = 0, tlFocus = '', tlRaf = 0, tlTo = null, tlToT = 0;
+function timeline() {
+  const edit = canEdit(), list = tlList(), tl = $('tl');
+  tl.classList.toggle('vacia', !list.length);
+  $('tlNav').hidden = list.length < 2;
+  if (!list.length) {
+    tl.innerHTML = `<li class="empty"><div class="tx"><h3>Todavía no hay momentos</h3><p>${edit ? 'Toca “Agregar momento” para poner el primero.' : 'Pronto habrá recuerdos aquí.'}</p></div></li>`;
+    $('tlDots').innerHTML = ''; $('tlCount').textContent = '';
+    return;
+  }
+  const hint = edit || C.borrador ? '<span>Aquí va una foto</span>' : '';
+  tl.innerHTML = list.map((h, i) => {
+    const f = fmtFecha(h.fecha, h.soloMes);
+    const tool = !edit ? '' : h.de === 'pagina'
+      ? `<button class="ghost sm edit" type="button" data-id="${esc(h.id)}">Editar</button>`
+      : '<p class="tlsrc">Este se cambia desde VS Code</p>';
+    return `<li data-id="${h.de === 'pagina' ? esc(h.id) : ''}">
+    <time class="when">${esc(f)}</time>
+    <span class="pt" aria-hidden="true"></span>
+    <figure class="pol" style="--r:${i % 2 ? 2 : -2}deg">
+      ${h.src ? `<img src="${esc(h.src)}" alt="${esc(h.titulo)}" loading="lazy">` : `<div class="ph0">${HEART}${hint}</div>`}
+      <figcaption>${esc(h.lugar || f)}</figcaption>
+    </figure>
+    <div class="tx"><h3>${esc(h.titulo)}</h3>${h.texto ? `<p>${esc(h.texto)}</p>` : ''}${tool}</div>
+  </li>`;
+  }).join('');
+  $('tlDots').innerHTML = list.map((h, i) => `<button type="button" data-i="${i}" aria-label="${esc(fmtFecha(h.fecha, h.soloMes) + ': ' + h.titulo)}"></button>`).join('');
+  let to = Math.min(S.tlI || 0, list.length - 1);
+  if (tlFocus) {
+    const j = list.findIndex(h => h.de === 'pagina' && h.id === tlFocus);
+    if (j >= 0) { to = j; tlFocus = ''; }
+  }
+  tlGo(to, false);
+}
+const tlItems = () => [...$('tl').querySelectorAll('li:not(.empty)')];
+function tlSet(i) {
+  const L = tlItems();
+  tlI = i; S.tlI = i;
+  L.forEach((li, k) => li.classList.toggle('on', k === i));
+  $('tlDots').querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-current', k === i ? 'true' : 'false'));
+  $('tlPrev').disabled = i <= 0;
+  $('tlNext').disabled = i >= L.length - 1;
+  $('tlCount').textContent = L.length > 1 ? `${i + 1} de ${L.length} · desliza para ver más` : '';
+}
+function tlGo(i, smooth = true) {
+  const tl = $('tl'), L = tlItems();
+  if (!L.length) return;
+  i = Math.max(0, Math.min(L.length - 1, i));
+  const li = L[i];
+  const anim = smooth && !reduce;
+  tlTo = anim ? i : null;
+  clearTimeout(tlToT);
+  if (anim) tlToT = setTimeout(() => { tlTo = null; }, 900);
+  tl.scrollTo({ left: li.offsetLeft - (tl.clientWidth - li.offsetWidth) / 2, behavior: anim ? 'smooth' : 'auto' });
+  tlSet(i);
+}
+function tlNear() {
+  const tl = $('tl'), c = tl.scrollLeft + tl.clientWidth / 2;
+  let best = 0, bd = Infinity;
+  tlItems().forEach((li, k) => { const d = Math.abs(li.offsetLeft + li.offsetWidth / 2 - c); if (d < bd) { bd = d; best = k; } });
+  return best;
+}
+$('tl').addEventListener('scroll', () => {
+  cancelAnimationFrame(tlRaf);
+  tlRaf = requestAnimationFrame(() => {
+    const n = tlNear();
+    if (tlTo !== null) { if (n === tlTo) tlTo = null; return; }
+    if (n !== tlI) tlSet(n);
+  });
+}, { passive: true });
+$('tlPrev').addEventListener('click', () => tlGo(tlI - 1));
+$('tlNext').addEventListener('click', () => tlGo(tlI + 1));
+$('tlDots').addEventListener('click', e => { const b = e.target.closest('button'); if (b) tlGo(+b.dataset.i); });
+$('tl').addEventListener('keydown', e => {
+  if (e.target !== e.currentTarget) return;
+  const n = tlItems().length;
+  const to = e.key === 'ArrowRight' ? tlI + 1 : e.key === 'ArrowLeft' ? tlI - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : null;
+  if (to === null) return;
+  e.preventDefault(); tlGo(to);
+});
+/* La rueda del ratón pasa de un momento a otro mientras la línea se ve completa;
+   en el primero o el último, la página sigue bajando normal. */
+let wLock = false, wT = 0;
+$('tl').addEventListener('wheel', e => {
+  if (e.ctrlKey || Math.abs(e.deltaX) >= Math.abs(e.deltaY)) return;
+  const r = e.currentTarget.getBoundingClientRect(), dir = e.deltaY > 0 ? 1 : -1, n = tlItems().length;
+  if (r.top < 0 || r.bottom > innerHeight) return;
+  if ((dir > 0 && tlI >= n - 1) || (dir < 0 && tlI <= 0)) { if (!wLock) return; }
+  e.preventDefault();
+  clearTimeout(wT);
+  wT = setTimeout(() => { wLock = false; }, 200);
+  if (wLock) return;
+  wLock = true;
+  tlGo(tlI + dir);
+}, { passive: false });
+let rzT = 0;
+addEventListener('resize', () => { clearTimeout(rzT); rzT = setTimeout(() => tlGo(tlI, false), 150); });
+
+/* ---------- Editor de la historia (solo para quien puede editar) ---------- */
+const ed = $('edDlg');
+let cur = null, busy = false, delArm = false, delT;
+function fotoUrl(id) {
+  if (!id) return '';
+  return SB ? (sbFotos[id]?.url || '') : '/_blob/' + encodeURIComponent(id);
+}
+function errMsg(e) {
+  if (e?.code === 'perm' || e?.code === '42501') return 'No tienes permiso para guardar cambios.';
+  if (e?.code === 'quota_exceeded') return 'Ya no hay espacio para guardar más. Borra algún momento e intenta otra vez.';
+  if (e?.code === 'invalid_argument') return 'No tienes permiso para guardar cambios en esta página.';
+  return 'No se pudo guardar. Revisa tu conexión e intenta otra vez.';
+}
+function prevFoto() {
+  const u = fotoUrl(cur?.fotoId);
+  $('fprev').innerHTML = u ? `<img src="${esc(u)}" alt="">` : HEART;
+  $('ed-quitar').hidden = !cur?.fotoId;
+}
+function openEd(d) {
+  cur = { id: d.id || null, fecha: d.fecha || '', soloMes: !!d.soloMes, titulo: d.titulo || '', texto: d.texto || '', lugar: d.lugar || '', fotoId: d.fotoId || '', creado: d.creado || 0 };
+  $('edT').textContent = cur.id ? 'Editar momento' : 'Nuevo momento';
+  $('ed-fecha').value = cur.fecha;
+  $('ed-mes').checked = cur.soloMes;
+  $('ed-titulo').value = cur.titulo;
+  $('ed-texto').value = cur.texto;
+  $('ed-lugar').value = cur.lugar;
+  $('ed-del').hidden = !cur.id;
+  $('ed-del').textContent = 'Borrar este momento';
+  delArm = false;
+  $('ederr').textContent = '';
+  $('fst').textContent = '';
+  prevFoto();
+  S.ed = cur;
+  try { ed.showModal(); } catch (e) { ed.setAttribute('open', ''); }
+}
+function closeEd() {
+  cur = null; S.ed = null;
+  try { ed.close(); } catch (e) { ed.removeAttribute('open'); }
+}
+function readEd() {
+  if (!cur) return;
+  cur.fecha = $('ed-fecha').value;
+  cur.soloMes = $('ed-mes').checked;
+  cur.titulo = $('ed-titulo').value;
+  cur.texto = $('ed-texto').value;
+  cur.lugar = $('ed-lugar').value;
+  S.ed = cur;
+  if (cur.fecha && cur.titulo.trim()) $('ederr').textContent = '';
+}
+ed.addEventListener('input', readEd);
+ed.addEventListener('change', readEd);
+ed.addEventListener('close', () => { cur = null; S.ed = null; });
+$('addM').addEventListener('click', () => openEd({}));
+$('tl').addEventListener('click', e => {
+  const b = e.target.closest('.edit');
+  if (!b) return;
+  const it = (dbItems || []).find(x => x.id === b.dataset.id);
+  if (it) openEd(it);
+});
+$('ed-cancel').addEventListener('click', closeEd);
+$('ed-quitar').addEventListener('click', () => { if (cur) { cur.fotoId = ''; S.ed = cur; prevFoto(); $('fst').textContent = ''; } });
+
+function shrink(file) {
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => {
+      const k = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.naturalWidth * k);
+      c.height = Math.round(img.naturalHeight * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      c.toBlob(b => b ? res(b) : rej(new Error('decode')), 'image/jpeg', .86);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('decode')); };
+    img.src = url;
+  });
+}
+$('ed-foto').addEventListener('change', async e => {
+  const f = e.target.files && e.target.files[0];
+  e.target.value = '';
+  if (!f || !cur) return;
+  if (!AS && !SB) { $('fst').textContent = 'No se pueden subir fotos desde aquí.'; return; }
+  busy = true; $('ed-save').disabled = true;
+  $('fst').textContent = 'Preparando la foto…';
+  try {
+    const b = await shrink(f);
+    $('fst').textContent = 'Subiendo la foto…';
+    let fid;
+    if (SB) {
+      fid = `lineadetiempo/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.jpg`;
+      const up = await SB.storage.from('fotos').upload(fid, b, { contentType: 'image/jpeg', upsert: false });
+      if (up.error) throw up.error;
+      sbFotos[fid] = { url: URL.createObjectURL(b), t: Date.now() };
+    } else fid = (await AS.upload(b)).id;
+    if (cur) { cur.fotoId = fid; S.ed = cur; prevFoto(); }
+    $('fst').textContent = 'Foto lista. No olvides guardar.';
+  } catch (err) {
+    $('fst').textContent = err?.code === 'unsupported_type' ? String(err.message)
+      : err?.message === 'decode' ? 'No pude abrir esa foto. Prueba con una JPG o PNG.'
+      : 'No se pudo subir la foto. Intenta otra vez.';
+  } finally { busy = false; $('ed-save').disabled = false; }
+});
+$('ed-save').addEventListener('click', async () => {
+  if (!cur || busy || !(DB || SB)) return;
+  readEd();
+  if (!cur.fecha || !cur.titulo.trim()) { $('ederr').textContent = 'Ponle al menos una fecha y un título.'; return; }
+  busy = true; $('ed-save').disabled = true;
+  $('ederr').textContent = '';
+  const data = { fecha: cur.fecha, soloMes: cur.soloMes, titulo: cur.titulo.trim(), texto: cur.texto.trim(), lugar: cur.lugar.trim(), fotoId: cur.fotoId || '', creado: cur.creado || Date.now() };
+  try {
+    if (SB) {
+      const row = { fecha: data.fecha, solo_mes: data.soloMes, titulo: data.titulo, texto: data.texto, lugar: data.lugar, foto: data.fotoId };
+      const t = SB.from('lineadetiempo');
+      const r = await (cur.id ? t.update(row).eq('id', cur.id) : t.insert(row)).select('id');
+      if (r.error) throw r.error;
+      if (!r.data?.length) throw { code: 'perm' };
+      tlFocus = r.data[0].id;
+      closeEd();
+      await sbCargar();
+    } else {
+      const ref = cur.id ? DB.doc('historia/' + cur.id) : DB.collection('historia').doc();
+      tlFocus = ref.id || '';
+      await ref.set(data);
+      closeEd();
+    }
+  } catch (err) { $('ederr').textContent = errMsg(err); }
+  finally { busy = false; $('ed-save').disabled = false; }
+});
+$('ed-del').addEventListener('click', async () => {
+  if (!cur?.id || busy || !(DB || SB)) return;
+  if (!delArm) {
+    delArm = true;
+    $('ed-del').textContent = '¿De verdad? Toca otra vez para borrarlo';
+    clearTimeout(delT);
+    delT = setTimeout(() => { delArm = false; $('ed-del').textContent = 'Borrar este momento'; }, 4000);
+    return;
+  }
+  busy = true;
+  try {
+    if (SB) {
+      const foto = cur.fotoId;
+      const r = await SB.from('lineadetiempo').delete().eq('id', cur.id).select('id');
+      if (r.error) throw r.error;
+      if (!r.data?.length) throw { code: 'perm' };
+      if (foto) SB.storage.from('fotos').remove([foto]).catch(() => {});
+      closeEd();
+      await sbCargar();
+    } else { await DB.doc('historia/' + cur.id).delete(); closeEd(); }
+  }
+  catch (err) { $('ederr').textContent = errMsg(err); }
+  finally { busy = false; }
+});
+function editor() {
+  $('edbar').hidden = !canEdit();
+  $('ednote').textContent = slow && !dbFinal ? 'Todavía no se pueden cargar los momentos guardados. Espera un poco.' : 'Solo quien puede editar la página ve estos botones.';
+  if (canEdit() && S.ed && !cur) openEd(S.ed);
+}
+function cargarScript(src) {
+  return new Promise((res, rej) => {
+    const sc = document.createElement('script');
+    const t = setTimeout(() => rej(new Error('tiempo')), 15000);
+    sc.src = src; sc.async = true;
+    sc.onload = () => { clearTimeout(t); res(); };
+    sc.onerror = () => { clearTimeout(t); rej(new Error('red')); };
+    document.head.appendChild(sc);
+  });
+}
+async function sbPerfilCargar() {
+  const { data } = await SB.auth.getSession();
+  const id = data?.session?.user?.id;
+  let p = null;
+  if (id) {
+    const r = await SB.from('usuarios').select('usuario,nombre,rol').eq('id', id).maybeSingle();
+    if (!r.error) p = r.data;
+  }
+  if (!p || !p.usuario) {
+    sbPerfil = null; S.user = null;
+    if (id) await SB.auth.signOut().catch(() => {});
+    return false;
+  }
+  C.usuarios[p.usuario] = { ...(C.usuarios[p.usuario] || {}), nombre: p.nombre, rol: p.rol };
+  sbPerfil = p; S.user = p.usuario;
+  return true;
+}
+async function sbCargar() {
+  if (!SB || !sbPerfil) return;
+  const r = await SB.from('lineadetiempo').select('id,fecha,solo_mes,titulo,texto,lugar,foto,orden,creado_en')
+    .order('fecha').order('orden').order('creado_en');
+  if (r.error) { dbFinal = true; editor(); return; }
+  const rows = r.data || [], viejo = Date.now() - 6 * 3600e3;
+  const faltan = [...new Set(rows.map(x => x.foto).filter(f => f && !(sbFotos[f] && sbFotos[f].t > viejo)))];
+  if (faltan.length) {
+    const u = await SB.storage.from('fotos').createSignedUrls(faltan, 12 * 3600);
+    (u.data || []).forEach(x => { if (x.path && x.signedUrl) sbFotos[x.path] = { url: x.signedUrl, t: Date.now() }; });
+  }
+  dbItems = rows.map(x => ({ id: x.id, fecha: x.fecha, soloMes: !!x.solo_mes, titulo: x.titulo, texto: x.texto || '', lugar: x.lugar || '', fotoId: x.foto || '', creado: (x.orden || 0) * 1e13 + (Date.parse(x.creado_en) || 0) }));
+  dbFinal = true;
+  timeline(); editor();
+}
+async function sbConectar() {
+  if (llaveSecreta(SBC.llave)) { dbState = 'sbmala'; lock(); return; }
+  dbState = 'sbwait'; lock();
+  try {
+    if (!window.supabase?.createClient) await cargarScript(SB_LIB);
+    SB = window.supabase.createClient(String(SBC.url).trim(), String(SBC.llave).trim(), { auth: { persistSession: true, autoRefreshToken: true, storageKey: 'cumple-supabase' } });
+  } catch (e) { SB = null; dbState = 'sbfail'; lock(); return; }
+  dbState = 'sb';
+  try { const { data } = await SB.auth.getSession(); if (data?.session) await sbPerfilCargar(); } catch (e) {}
+  lock(); editor(); timeline();
+  if (sbPerfil) sbCargar();
+  SB.auth.onAuthStateChange(ev => {
+    if (ev === 'SIGNED_OUT' && sbPerfil) { sbPerfil = null; S.user = null; dbItems = null; lock(); timeline(); editor(); }
+  });
+}
+async function connect() {
+  if (sbOn()) { sbConectar(); return; }
+  const cl = window.claude;
+  if (!cl || typeof cl.use !== 'function') { dbState = 'none'; lock(); return; }
+  const lt = setTimeout(() => { slow = true; editor(); formState(); }, 10000);
+  cl.use('assets').then(a => { AS = a; lock(); editor(); timeline(); }).catch(() => {});
+  let db = null;
+  try { db = await cl.use('db'); } catch (e) {}
+  if (!db) { clearTimeout(lt); dbState = 'null'; formState(); return; }
+  DB = db; dbState = 'ok';
+  lock(); editor();
+  let hDone = false, cDone = false;
+  const done = () => { if (hDone && cDone) { clearTimeout(lt); slow = false; editor(); formState(); } };
+  db.collection('historia').onSnapshot(snap => {
+    if (!snap.metadata.fromCache) { dbFinal = true; hDone = true; done(); }
+    if (snap.empty && !dbFinal) return;
+    dbItems = snap.docs.map(d => ({ ...d.data(), id: d.id }));
+    timeline(); editor();
+  }, () => { dbFinal = true; hDone = true; done(); timeline(); editor(); });
+  db.doc('acceso/claves').onSnapshot(snap => {
+    if (!snap.metadata.fromCache) { clavesFinal = true; cDone = true; }
+    if (!snap.exists && !clavesFinal) return;
+    claves = snap.exists ? { ...snap.data() } : null;
+    done(); formState(); setupBtn();
+  }, () => { clavesFinal = true; cDone = true; done(); formState(); setupBtn(); });
+}
+
+/* ---------- Razones ---------- */
+function cards() {
+  $('nraz').textContent = C.razones.length;
+  $('cards').innerHTML = C.razones.map((r, i) => `<button class="card" type="button" data-i="${i}" aria-pressed="false"><span class="in"><span class="f"><b>${i + 1}</b><small>Toca</small></span><span class="b">${esc(r)}</span></span></button>`).join('');
+}
+function cardsUpd() {
+  document.querySelectorAll('.card').forEach(c => {
+    const on = S.flip.includes(+c.dataset.i);
+    c.classList.toggle('on', on);
+    c.setAttribute('aria-pressed', on);
+  });
+  const n = S.flip.length, t = C.razones.length;
+  $('rprog').textContent = n === t ? 'Y muchas más que no caben aquí.' : `Llevas ${n} de ${t}`;
+}
+$('cards').addEventListener('click', e => {
+  const c = e.target.closest('.card');
+  if (!c) return;
+  const i = +c.dataset.i;
+  S.flip = S.flip.includes(i) ? S.flip.filter(x => x !== i) : [...S.flip, i];
+  cardsUpd();
+  if (S.flip.length === C.razones.length) boom(false);
+});
+
+/* ---------- Quiz ---------- */
+const NOPE = ['Casi… inténtalo otra vez.', 'Mmm, no. ¿Segura?', 'Nop. Tienes otra oportunidad.'];
+let miss = false;
+function quiz() {
+  const n = C.quiz.length, el = $('quiz');
+  miss = false;
+  const dots = `<div class="dots" aria-hidden="true">${C.quiz.map((_, i) => `<span class="${i < S.q ? 'done' : i === S.q ? 'now' : ''}"></span>`).join('')}</div>`;
+  if (S.q >= n) {
+    const k = S.ok.length;
+    el.innerHTML = `${dots}<p class="qn">Quiz terminado</p><h3>${k === n ? 'Lo sabes todo de nosotros' : '¡Lo lograste!'}</h3><p>Acertaste ${k} de ${n} a la primera.</p><button class="ghost" id="qre" type="button">Jugar otra vez</button>`;
+    return;
+  }
+  const q = C.quiz[S.q];
+  el.innerHTML = `${dots}<p class="qn">Pregunta ${S.q + 1} de ${n}</p><h3>${esc(q.p)}</h3><div class="opts">${q.o.map((o, i) => `<button type="button" class="opt" data-i="${i}">${esc(o)}</button>`).join('')}</div><p class="msg" id="qmsg" aria-live="polite"></p>`;
+}
+$('quiz').addEventListener('click', e => {
+  if (e.target.id === 'qre') { S.q = 0; S.ok = []; quiz(); return; }
+  if (e.target.id === 'qnext') { S.q++; quiz(); return; }
+  const b = e.target.closest('.opt');
+  if (!b || b.disabled) return;
+  const q = C.quiz[S.q], i = +b.dataset.i, msg = $('qmsg');
+  if (i === q.c) {
+    b.classList.add('ok');
+    document.querySelectorAll('.opt').forEach(x => { x.disabled = true; });
+    if (!miss && !S.ok.includes(S.q)) S.ok.push(S.q);
+    msg.innerHTML = `<span><strong>¡Correcto!</strong>${q.nota ? ' ' + esc(q.nota) : ''}</span><button type="button" class="btn sm" id="qnext">${S.q + 1 < C.quiz.length ? 'Siguiente pregunta' : 'Ver resultado'}</button>`;
+    boom(false);
+  } else {
+    miss = true;
+    b.classList.add('no');
+    b.disabled = true;
+    msg.textContent = NOPE[Math.floor(Math.random() * NOPE.length)];
+  }
+});
+
+/* ---------- Pastel ---------- */
+function drips(x0, x1, y, w, seed) {
+  let d = `M${x0} ${y - 6} H${x1} V${y + 8}`;
+  for (let x = x1, k = seed; x > x0 + 1; x -= w, k++) {
+    const L = 6 + (k * 37 % 17), nx = Math.max(x0, x - w);
+    d += ` C${x} ${y + 8 + L} ${nx} ${y + 8 + L} ${nx} ${y + 8}`;
+  }
+  return d + 'Z';
+}
+function cake() {
+  const xs = Array.from({ length: nC }, (_, i) => nC === 1 ? 200 : 136 + i * (128 / (nC - 1)));
+  const spr = Array.from({ length: 16 }, (_, k) => `<rect x="${78 + (k * 53 % 236)}" y="${252 + (k * 29 % 22)}" width="9" height="3.4" rx="1.7" fill="${['#f4b400', '#ffffff', '#9c1c45', '#e8506f'][k % 4]}" transform="rotate(${k * 47 % 180} ${82 + (k * 53 % 236)} ${254 + (k * 29 % 22)})"/>`).join('');
+  const candles = xs.map((x, i) => `<g class="cdl" data-i="${i}" tabindex="0" role="button" aria-label="Vela ${i + 1}">
+      <rect class="hit" x="${x - 18}" y="44" width="36" height="100" rx="8" fill="#000" fill-opacity="0"/>
+      <rect x="${x - 6}" y="90" width="12" height="50" rx="3" fill="url(#stripe)"/>
+      <line x1="${x}" y1="83" x2="${x}" y2="90" stroke="#4b0c22" stroke-width="2" stroke-linecap="round"/>
+      <g class="fire"><circle cx="${x}" cy="70" r="15" fill="#ffe27a" opacity=".16"/>
+        <g class="fl" style="animation-delay:${-i * .17}s"><path d="M${x} 52 C${x + 10} 64 ${x + 9} 80 ${x} 84 C${x - 9} 80 ${x - 10} 64 ${x} 52Z" fill="#f4b400"/><path d="M${x} 66 C${x + 4} 71 ${x + 4} 79 ${x} 81 C${x - 4} 79 ${x - 4} 71 ${x} 66Z" fill="#fff3b0"/></g>
+      </g>
+    </g>`).join('');
+  $('cake').innerHTML = `<defs>
+      <pattern id="stripe" width="12" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><rect width="12" height="10" fill="#fff"/><rect width="12" height="4" fill="#e8506f"/></pattern>
+      <linearGradient id="t1"><stop offset="0" stop-color="#ffd6e0"/><stop offset="1" stop-color="#f29ab1"/></linearGradient>
+      <linearGradient id="t2"><stop offset="0" stop-color="#f27a96"/><stop offset="1" stop-color="#c2224a"/></linearGradient>
+    </defs>
+    <ellipse cx="208" cy="334" rx="176" ry="14" fill="#000" opacity=".25"/>
+    <ellipse cx="200" cy="322" rx="172" ry="22" fill="#f3dfe6"/>
+    <ellipse cx="200" cy="318" rx="152" ry="15" fill="#fffafc"/>
+    <rect x="60" y="214" width="280" height="104" rx="10" fill="url(#t1)"/>
+    <path d="${drips(60, 340, 214, 28, 1)}" fill="#fff5f7"/>
+    <ellipse cx="200" cy="214" rx="140" ry="17" fill="#fff5f7"/>
+    ${spr}
+    <text x="200" y="302" text-anchor="middle" font-family="Caveat, cursive" font-size="32" font-weight="700" fill="#9c1c45">${esc(C.nombre)}</text>
+    <rect x="105" y="136" width="190" height="84" rx="10" fill="url(#t2)"/>
+    <path d="${drips(105, 295, 136, 24, 4)}" fill="#ffe6ec"/>
+    <ellipse cx="200" cy="136" rx="95" ry="13" fill="#ffe6ec"/>
+    ${candles}`;
+}
+function cakeUpd() {
+  document.querySelectorAll('.cdl').forEach(g => g.classList.toggle('out', S.blown.includes(+g.dataset.i)));
+  const all = S.blown.length >= nC;
+  $('wish').hidden = !all;
+  $('cakeBtns').hidden = all;
+}
+function blow(i) {
+  if (S.blown.includes(i)) return;
+  S.blown.push(i);
+  const g = document.querySelector(`.cdl[data-i="${i}"]`);
+  g.classList.add('out');
+  if (!reduce) {
+    const x = +g.querySelector('line').getAttribute('x1');
+    [-5, 4, -2].forEach((dx, k) => {
+      const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      c.setAttribute('cx', x); c.setAttribute('cy', 80); c.setAttribute('r', 4);
+      c.setAttribute('fill', 'rgba(255,255,255,.55)');
+      c.setAttribute('class', 'pf');
+      c.style.setProperty('--dx', dx + 'px');
+      c.style.animationDelay = k * .15 + 's';
+      g.appendChild(c);
+      setTimeout(() => c.remove(), 1800);
+    });
+  }
+  if (S.blown.length >= nC) setTimeout(() => { cakeUpd(); boom(true); }, 450);
+}
+$('cake').addEventListener('click', e => { const g = e.target.closest('.cdl'); if (g) blow(+g.dataset.i); });
+$('cake').addEventListener('keydown', e => {
+  const g = e.target.closest('.cdl');
+  if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); blow(+g.dataset.i); }
+});
+$('blowAll').addEventListener('click', () => {
+  for (let i = 0; i < nC; i++) setTimeout(() => blow(i), i * 160);
+});
+$('relight').addEventListener('click', () => { S.blown = []; cakeUpd(); });
+
+/* ---------- Inicio ---------- */
+function start(d) {
+  if (d && typeof d === 'object') Object.assign(S, d);
+  document.querySelectorAll('.nm').forEach(e => { e.textContent = C.nombre; });
+  $('kick').textContent = `${dia}, un día solo tuyo`;
+  $('stamp').textContent = `${pad(D)} · ${pad(M)} · ${String(Y).slice(-2)}`;
+  $('cartaTxt').innerHTML = C.carta.map(p => `<p>${esc(p)}</p>`).join('');
+  $('firma').textContent = C.firma;
+  $('de').textContent = C.firma;
+  $('fdate').textContent = `Hecho con amor para tu cumpleaños, ${diaY}`;
+  $('wishTxt').textContent = C.deseo;
+  $('draft').hidden = !C.borrador;
+  timeline();
+  cards(); cardsUpd();
+  quiz();
+  cake(); cakeUpd();
+  if (S.open) { $('env').classList.add('open'); $('hint').textContent = 'Toca el sobre para leer la carta otra vez'; }
+  if (!S.user && !sbOn()) S.user = recall();
+  if (!C.usuarios[S.user] || sbOn()) S.user = null;
+  if (S.lu) $('lg-user').value = S.lu;
+  $('pwFields').innerHTML = Object.entries(C.usuarios).map(([k, u]) => `<div class="fld"><label for="pw-${esc(k)}">Contraseña de ${esc(u.nombre)}</label><input id="pw-${esc(k)}" type="password" autocomplete="new-password"></div>`).join('');
+  countdown();
+  tick = setInterval(tickAll, 1000);
+  lock();
+  connect();
+}
+const hot = window.claude?.hot;
+hot?.snapshot?.(() => S);
+hot?.ready ? hot.ready(start) : start(hot?.data ?? {});
+}
+</script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/canvas-confetti/1.9.3/confetti.browser.min.js"></script>
+</body>
+</html>
