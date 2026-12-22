@@ -360,7 +360,7 @@ nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-con
     <button type="button" role="tab" id="tab-historia" data-tab="historia" aria-controls="historia" aria-selected="false" tabindex="-1">Historia</button>
     <button type="button" role="tab" id="tab-razones" data-tab="razones" aria-controls="razones" aria-selected="false" tabindex="-1">Razones</button>
     <button type="button" role="tab" id="tab-juego" data-tab="juego" aria-controls="juego" aria-selected="false" tabindex="-1">Juego</button>
-    <button type="button" role="tab" id="tab-musica" data-tab="musica" aria-controls="musica" aria-selected="false" tabindex="-1">Rachify</button>
+    <button type="button" role="tab" id="tab-musica" data-tab="musica" aria-controls="musica" aria-selected="false" tabindex="-1">Música</button>
     <button type="button" role="tab" id="tab-pastel" data-tab="pastel" aria-controls="pastel" aria-selected="false" tabindex="-1" hidden><svg viewBox="0 0 11 20" aria-hidden="true"><path fill="#F4B400" d="M5.5 0C8 3 8 7 5.5 8 3 7 3 3 5.5 0Z"/><rect x="3" y="9" width="5" height="11" rx="1.5" fill="currentColor"/></svg>Pastel</button>
   </div>
 </nav>
@@ -376,6 +376,7 @@ nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-con
     <div>
       <h1>Hola, <span class="nm">querida</span></h1>
       <p class="lead">Te preparé algo que no se puede envolver. Empieza por el sobre y luego pasea por las pestañas de arriba: hay algo para ti en cada una.</p>
+      <p class="draft" id="draft">Borrador: textos y fotos de ejemplo</p>
     </div>
     <div class="envbox">
       <button class="env" id="env" type="button" aria-label="Abrir el sobre">
@@ -402,7 +403,7 @@ nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-con
 <section id="historia" class="band pane" role="tabpanel" aria-labelledby="tab-historia" hidden>
   <div class="wrap">
     <h2>Nuestra historia</h2>
-    <p class="lead">Un repaso de lo que hemos vivido.</p>
+    <p class="lead">Un repaso de todo lo que hemos pasado.</p>
     <div class="edbar" id="edbar" hidden>
       <button class="btn sm" id="addM" type="button">Agregar momento</button>
       <span class="ednote" id="ednote">Solo quien puede editar la página ve estos botones.</span>
@@ -477,7 +478,7 @@ nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-con
 <section id="juego" class="band pane" role="tabpanel" aria-labelledby="tab-juego" hidden>
   <div class="wrap qwrap">
     <h2>¿Cuánto sabes de nosotros?</h2>
-    <p class="lead">Unas preguntas a ver cuantas atinas.</p>
+    <p class="lead">Unas preguntas sobre lo nuestro. A ver qué tanto te acuerdas.</p>
     <div class="quiz" id="quiz"></div>
     <div class="resp" id="resp" hidden>
       <h3>Lo que te escribió <span class="nm">mi amor</span></h3>
@@ -490,7 +491,7 @@ nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-con
 <section id="musica" class="band mus pane" role="tabpanel" aria-labelledby="tab-musica" hidden>
   <div class="wrap">
     <h2>Nuestra música</h2>
-    <p class="lead">Canciones de "con todo mi amor, para ti", "with all my love for you" y unos cuantos extras.</p>
+    <p class="lead">Canciones que me llevan a ti.</p>
     <div class="mu" id="mu" hidden>
       <div class="mucol">
         <div class="album" aria-hidden="true">
@@ -566,7 +567,7 @@ window.CONFIG = {
                              // aparece este día, y cada año en la misma fecha
   bloquear: true,            // true: Rachel no entra hasta esa fecha; Tadeo entra siempre
   borrador: true,            // false cuando esté lista para enviarse
-  velas: 23,
+  velas: 5,
 
   // Usuarios del login. Las contraseñas NO van aquí: se crean desde la página.
   usuarios: {
@@ -657,7 +658,7 @@ window.CONFIG = {
     { archivo: "Just the Way You Are.mp3", artista: "Bruno Mars", portada: "img/portadas/doo-wops-and-hooligans.jpg" },
     { archivo: "Love Never Felt So Good.mp3", artista: "Michael Jackson", portada: "img/portadas/xscape.jpg" },
     { archivo: "Love Somebody.mp3", artista: "Maroon 5", portada: "img/portadas/overexposed.jpg" },
-    { archivo: "Loving You (Original Version).mp3", artista: "Michael Jackson", portada: "img/portadas/xscape.jpg" },
+    { archivo: "Loving You.mp3", artista: "Michael Jackson", portada: "img/portadas/xscape.jpg" },
     { archivo: "Marry You.mp3", artista: "Bruno Mars", portada: "img/portadas/doo-wops-and-hooligans.jpg" },
     { archivo: "More Than a Woman.mp3", artista: "Bee Gees", portada: "img/portadas/saturday-night-fever.jpg" },
     { archivo: "Nothing on You.mp3", artista: "B.o.B, Bruno Mars", portada: "img/portadas/may-25th.jpg" },
